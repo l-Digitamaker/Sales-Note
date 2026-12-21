@@ -148,3 +148,10 @@ input{font-family:inherit}
 .seg{display:flex;gap:6px;background:#e8eeec;border-radius:12px;padding:4px;margin-bottom:14px}
 .seg button{flex:1;height:38px;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted)}
 .seg button.on{background:#fff;color:var(--primary);box-shadow:0 1px 3px rgba(18,32,29,.14)}
+
+/* ---------- hint box (supply average preview) ---------- */
+.hint-box{margin:12px 0 2px;padding:12px 14px;border-radius:12px;background:#f1f5f3;color:#33463f;font-size:13.5px;font-weight:600}
+
+/* a sheet owns the screen while it is open */
+body.sheet-open .tabbar{display:none}
+body.sheet-open .toast{bottom:calc(24px + var(--safe-b))}
