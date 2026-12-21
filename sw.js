@@ -1,4 +1,4 @@
-var CACHE = 'salesnote-v1';
+var CACHE = 'salesnote-v1-1';
 var ASSETS = [
   './', './index.html', './app.css', './app.js', './sync.js', './fb-config.js', './manifest.json',
   './vendor/firebase-app-compat.js', './vendor/firebase-auth-compat.js', './vendor/firebase-firestore-compat.js',
