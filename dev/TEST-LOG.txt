@@ -1,0 +1,14 @@
+== app tests ==
+  ok   reset clears the stored copy
+
+55/55 passed
+== two-device sync tests ==
+  ok   A: average after B supply
+
+31/31 passed
+== 1.1 baseline (proves the tests catch the bug) ==
+  FAIL cloud: supplies uploaded  -> got 0
+  FAIL B: supply history synced  -> got 0 want 2
+  FAIL B2: supply history unchanged after reboot  -> got 1 want 2
+  FAIL A: sees supply record from B  -> got 2 want 3
+27/31 passed  <<< 4 FAILED
