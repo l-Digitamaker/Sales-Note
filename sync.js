@@ -4,12 +4,12 @@
 (function () {
   'use strict';
 
-  var COLLS = ['products', 'sales', 'expenses'];
+  var COLLS = ['products', 'sales', 'expenses', 'supplies'];
   var ROOT = 'salesnote';            // مسار منفصل عن بيانات تالي (shops/...)
   var cfg = window.FIREBASE_CONFIG || null;
   var S = { user: null, status: 'local', err: '', lastSync: 0, online: navigator.onLine !== false };
   var auth = null, db = null, unsubs = [];
-  var first = { products: true, sales: true, expenses: true };
+  var first = { products: true, sales: true, expenses: true, supplies: true };
 
   /* ---------------- chip ---------------- */
   function chip() {
@@ -68,7 +68,7 @@
   function detach() {
     unsubs.forEach(function (u) { try { u(); } catch (e) { } });
     unsubs = [];
-    first = { products: true, sales: true, expenses: true };
+    first = { products: true, sales: true, expenses: true, supplies: true };
   }
 
   /* ---------------- write ---------------- */

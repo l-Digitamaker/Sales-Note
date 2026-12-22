@@ -82,7 +82,11 @@
   function migrate() {
     var changed = false;
     live(state.products).forEach(function (p) {
-      if (p.avgCost == null) { p.avgCost = num(p.buyPrice); p.updatedAt = now(); changed = true; }
+      var legacy = p.avgCost == null;   // منتج من قبل التوريد، لسه معندوش متوسط تكلفة
+      if (legacy) { p.avgCost = num(p.buyPrice); p.updatedAt = now(); changed = true; }
+      /* التوريد الافتتاحي بيتعمل مرة واحدة بس للمنتجات القديمة، عند الجهاز اللي المنتج اتسجل عليه.
+         أي منتج جاي من السحابة أو متسجل بعد التوريد عنده متوسط تكلفة، فمش بنخترع له توريد وهمي هنا. */
+      if (!legacy) return;
       var hasSupply = false;
       for (var i = 0; i < state.supplies.length; i++) {
         if (state.supplies[i].productId === p.id && !state.supplies[i].deleted) { hasSupply = true; break; }
